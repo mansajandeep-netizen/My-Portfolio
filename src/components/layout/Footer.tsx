@@ -1,43 +1,40 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
-import { Monogram } from "@/components/ui/Monogram";
+import { PhotoBackground } from "@/components/ui/PhotoBackground";
+import { licenseUrl, photoCredits, photos } from "@/content/photos";
 import { nav, site } from "@/content/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
   const connect = [
     { label: "Email", href: `mailto:${site.email}` },
-    { label: "GitHub", href: site.github },
     ...(site.linkedin ? [{ label: "LinkedIn", href: site.linkedin }] : []),
+    { label: "GitHub", href: site.github },
     { label: "Rocky Tech", href: site.rockyTech.url },
     { label: "Résumé (PDF)", href: site.resume },
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-line">
-      <div className="container-x pt-20 pb-10">
+    <footer className="bg-deep text-white">
+      <div className="container-x pb-10 pt-16">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <Link href="/#top" className="inline-flex items-center gap-3" aria-label="Back to top">
-              <Monogram size={40} />
-              <span className="text-lg font-semibold tracking-tight">{site.name}</span>
+            <Link href="/#top" className="display text-[1.9rem] leading-none text-white" aria-label="Back to top">
+              {site.name}
             </Link>
-            <p className="mt-5 max-w-sm leading-relaxed text-muted">
-              Software developer and founder of Rocky Tech, building websites and business systems from {site.location}.
+            <p className="mt-4 max-w-sm leading-relaxed text-white/80">
+              Software developer and founder of Rocky Tech, building websites and business systems in {site.location}.
             </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="link-underline mt-6 inline-block text-[clamp(1.25rem,2.4vw,1.75rem)] font-medium tracking-tight text-fg"
-            >
+            <a href={`mailto:${site.email}`} className="mt-5 inline-block text-lg text-[#f2c879] underline decoration-[#f2c879]/40 underline-offset-4 hover:decoration-[#f2c879]">
               {site.email}
             </a>
           </div>
           <nav aria-label="Footer" className="md:col-span-3">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">Navigate</p>
-            <ul className="mt-5 space-y-3">
+            <p className="text-[15px] font-semibold text-white">On this page</p>
+            <ul className="mt-4 space-y-2.5">
               {nav.map((n) => (
                 <li key={n.id}>
-                  <Link href={`/#${n.id}`} className="link-underline text-fg-2 hover:text-fg">
+                  <Link href={`/#${n.id}`} className="link-quiet text-white/75 hover:text-white">
                     {n.label}
                   </Link>
                 </li>
@@ -45,19 +42,20 @@ export function Footer() {
             </ul>
           </nav>
           <div className="md:col-span-3">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">Connect</p>
-            <ul className="mt-5 space-y-3">
+            <p className="text-[15px] font-semibold text-white">Elsewhere</p>
+            <ul className="mt-4 space-y-2.5">
               {connect.map((c) => {
                 const external = c.href.startsWith("http");
                 return (
                   <li key={c.label}>
                     <a
                       href={c.href}
-                      className="link-underline inline-flex items-center gap-1.5 text-fg-2 hover:text-fg"
+                      className="link-quiet inline-flex items-center gap-1.5 text-white/75 hover:text-white"
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       {c.label}
                       {external && <Icon name="arrow-up-right" size={13} />}
+                      {external && <span className="sr-only"> (opens in a new tab)</span>}
                     </a>
                   </li>
                 );
@@ -66,23 +64,49 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {site.name}. Designed and built by me.
-          </p>
-          <p className="font-mono text-xs">Next.js · TypeScript · Tailwind CSS · Motion · Netlify</p>
-          <Link href="/#top" className="inline-flex items-center gap-2 text-fg-2 hover:text-fg">
-            Back to top <Icon name="arrow-up" size={15} />
-          </Link>
+        <div className="mt-14 border-t border-white/15 pt-6 text-sm text-white/70">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {year} {site.name}. Designed and built by me in Grande Prairie.
+            </p>
+            <Link href="/#top" className="link-quiet inline-flex items-center gap-1.5 text-white/80 hover:text-white">
+              Back to top <Icon name="arrow-up" size={14} />
+            </Link>
+          </div>
+          <details className="mt-4 max-w-3xl">
+            <summary className="cursor-pointer text-white/80 hover:text-white">Photo credits</summary>
+            <p className="mt-3 leading-relaxed">
+              Background photos of Grande Prairie are from Wikimedia Commons, cropped, colour-adjusted and resized for
+              this site, and shared under the same licences:{" "}
+              {photoCredits.map((p, i) => (
+                <span key={p.src}>
+                  <a href={p.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+                    {p.title}
+                  </a>{" "}
+                  by {p.author} (
+                  <a href={licenseUrl[p.license]} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+                    {p.license}
+                  </a>
+                  ){i < photoCredits.length - 1 ? "; " : "."}
+                </span>
+              ))}
+            </p>
+          </details>
         </div>
       </div>
 
-      {/* Oversized wordmark that sits behind the bottom edge */}
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-        <p className="container-x -mb-[0.22em] whitespace-nowrap text-center text-[clamp(3rem,12.5vw,11rem)] font-semibold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--line-strong)]">
-          Mansajandeep
-        </p>
-      </div>
+      {/* Sunset strip that fades in from the page */}
+      <PhotoBackground
+        photo={photos.saddleHills}
+        grade={false}
+        overlay="none"
+        position="50% 72%"
+        fadeTop="120px"
+        backdrop="var(--deep)"
+        className="h-[clamp(200px,28vw,340px)]"
+      >
+        <span />
+      </PhotoBackground>
     </footer>
   );
 }

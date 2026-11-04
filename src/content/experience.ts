@@ -15,11 +15,11 @@ export const mainRoles: Role[] = [
   {
     title: "Founder",
     org: "Rocky Tech",
-    dates: "Since 2026",
+    dates: "Current",
     location: "Grande Prairie, AB",
     current: true,
     points: [
-      "Started my own technology business offering websites, custom software, AI integration and IT support to local businesses.",
+      "Started my own technology business after leaving Elevate GP, offering websites, custom software, AI integration and IT support to local businesses.",
       "Scope, design, build and deploy client projects, then maintain and support them after launch.",
       "Built the company website, including a three-step package builder and a validated, spam-protected contact pipeline.",
     ],
@@ -28,14 +28,13 @@ export const mainRoles: Role[] = [
   {
     title: "Full Stack Developer & IT Support",
     org: "Elevate GP",
-    dates: "Since July 2025",
+    dates: "July 2025 to September 2026",
     location: "Grande Prairie, AB",
-    current: true,
     points: [
-      "Build, deploy and maintain business systems for clients, including booking systems with admin portals and PostgreSQL databases (aceofwar.com, tvmba.ca).",
+      "Built, deployed and maintained business systems for clients, including booking systems with admin portals and PostgreSQL databases (aceofwar.com, tvmba.ca).",
       "Built a custom booking system on the Google Calendar API with an admin portal for managing bookings.",
-      "Debug and resolve issues across front-end, back-end and database layers.",
-      "Diagnose hardware and software problems, set up computers, routers and Wi-Fi, and support clients by phone and in person.",
+      "Debugged and resolved issues across front-end, back-end and database layers.",
+      "Diagnosed hardware and software problems, set up computers, routers and Wi-Fi, and supported clients by phone and in person.",
     ],
     tags: ["Next.js", "TypeScript", "Django", "PostgreSQL", "IT support"],
   },

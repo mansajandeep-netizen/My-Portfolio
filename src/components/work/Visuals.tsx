@@ -2,22 +2,16 @@
 
 import { motion } from "motion/react";
 
-/** Test areas listed in the booking platform's README, styled as a terminal. */
+/** Test areas listed in the booking platform's README, as a test run printout. */
 export function TerminalVisual() {
-  const areas = ["scheduling", "double bookings", "validation", "auth & roles", "CSRF", "email & .ics"];
+  const areas = ["scheduling", "double bookings", "validation", "auth and roles", "CSRF", "email and .ics"];
   return (
-    <div className="flex h-full flex-col bg-[#060912] p-5 font-mono text-[12px] leading-relaxed text-[#c8ccd6]">
-      <div className="flex items-center gap-1.5" aria-hidden="true">
-        <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
-        <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
-        <span className="size-2.5 rounded-full bg-[#28c840]/80" />
-        <span className="ml-3 text-[11px] text-[#5f6a82]">node --test tests/*.test.js</span>
-      </div>
-      <p className="mt-4">
-        <span className="text-[#7c9dff]">$</span> npm test
+    <div className="flex h-full flex-col bg-surface-2 p-5 font-mono text-[12px] leading-relaxed text-fg-2 sm:p-6">
+      <p className="text-muted">
+        <span className="text-accent">$</span> npm test
       </p>
       <motion.ul
-        className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1"
+        className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true }}
@@ -30,12 +24,12 @@ export function TerminalVisual() {
             variants={{ hidden: { opacity: 0, x: -6 }, show: { opacity: 1, x: 0 } }}
             className="truncate"
           >
-            <span className="text-[#9be2b8]">▸</span> {a}
+            <span className="text-signal">✓</span> {a}
           </motion.li>
         ))}
       </motion.ul>
-      <p className="mt-auto pt-3 text-[#f3efe6]">
-        49 unit + API tests <span className="caret" aria-hidden="true" />
+      <p className="mt-auto border-t border-line pt-3 text-fg">
+        49 unit and API tests
       </p>
     </div>
   );
@@ -58,7 +52,7 @@ const c = (n: number) => n * C + C / 2;
 export function MazeVisual() {
   const d = route.map(([x, y], i) => `${i ? "L" : "M"}${c(x)} ${c(y)}`).join(" ");
   return (
-    <div className="grid h-full place-items-center bg-[#060912] p-4">
+    <div className="grid h-full place-items-center bg-surface-2 p-4">
       <svg viewBox={`0 0 ${W * C} ${H * C}`} className="h-full w-full" role="img" aria-label="Illustration of a search agent's planned route through a grid">
         {Array.from({ length: W * H }, (_, i) => (
           <rect
@@ -68,16 +62,16 @@ export function MazeVisual() {
             width={C - 2}
             height={C - 2}
             rx={3}
-            fill="rgb(160 180 225 / 0.05)"
+            fill="rgb(52 46 34 / 0.05)"
           />
         ))}
         {walls.map(([x, y]) => (
-          <rect key={`${x}-${y}`} x={x * C + 1} y={y * C + 1} width={C - 2} height={C - 2} rx={3} fill="rgb(160 180 225 / 0.22)" />
+          <rect key={`${x}-${y}`} x={x * C + 1} y={y * C + 1} width={C - 2} height={C - 2} rx={3} fill="rgb(52 46 34 / 0.3)" />
         ))}
         <motion.path
           d={d}
           fill="none"
-          stroke="#3b6bff"
+          stroke="#14573f"
           strokeWidth={3}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -85,13 +79,12 @@ export function MazeVisual() {
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 2.4, ease: [0.65, 0, 0.35, 1], delay: 0.2 }}
-          style={{ filter: "drop-shadow(0 0 6px rgb(59 107 255 / 0.7))" }}
         />
         {food.map(([x, y]) => (
-          <circle key={`f${x}-${y}`} cx={c(x)} cy={c(y)} r={4} fill="#f2b65a" />
+          <circle key={`f${x}-${y}`} cx={c(x)} cy={c(y)} r={4.5} fill="#d9a21f" />
         ))}
-        <circle cx={c(route[0][0])} cy={c(route[0][1])} r={6} fill="#f3efe6" />
-        <rect x={c(14) - 6} y={c(1) - 6} width={12} height={12} rx={2} fill="#34d399" />
+        <circle cx={c(route[0][0])} cy={c(route[0][1])} r={6} fill="#0e1a14" />
+        <rect x={c(14) - 6} y={c(1) - 6} width={12} height={12} rx={2} fill="#2b7048" />
       </svg>
     </div>
   );

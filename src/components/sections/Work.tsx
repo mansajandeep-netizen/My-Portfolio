@@ -1,6 +1,4 @@
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { Spotlight } from "@/components/motion/Tilt";
-import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArchitectureShowcase } from "@/components/work/ArchitectureShowcase";
 import { FeaturedProject } from "@/components/work/FeaturedProject";
@@ -11,9 +9,9 @@ import { site } from "@/content/site";
 
 function SubHeading({ title, text }: { title: string; text: string }) {
   return (
-    <Reveal className="flex flex-col gap-3 border-t border-line pt-10 md:flex-row md:items-end md:justify-between">
-      <h3 className="text-2xl font-semibold text-fg sm:text-3xl">{title}</h3>
-      <p className="max-w-md text-muted">{text}</p>
+    <Reveal className="flex flex-col gap-3 border-t border-line pt-10 md:flex-row md:items-end md:justify-between md:gap-10">
+      <h3 className="display text-[2rem] leading-tight text-fg sm:text-[2.4rem]">{title}</h3>
+      <p className="max-w-md text-fg-2">{text}</p>
     </Reveal>
   );
 }
@@ -23,63 +21,62 @@ export function Work() {
     <section id="work" className="section overflow-x-clip">
       <div className="container-x">
         <SectionHeading
-          kicker="Selected work"
           align="split"
-          title={[{ text: "Real projects," }, { text: "live on the web.", accent: true, break: true }]}
-          intro="Websites and business systems for real businesses, from booking and admin portals to inventories and the APIs behind them. Each project lists my role, what I built and where it stands today."
+          title="Selected work"
+          intro="Websites and business systems I've built, most of them for businesses here in Grande Prairie. Each one says what I did and whether it's live."
         />
 
-        <div className="mt-24 space-y-32 lg:mt-32 lg:space-y-44">
+        <div className="mt-16 space-y-24 lg:mt-20 lg:space-y-32">
           {featured.map((project, i) => (
             <FeaturedProject key={project.slug} project={project} reverse={i % 2 === 1} />
           ))}
         </div>
 
-        <div className="mt-36 lg:mt-48">
+        <div className="mt-28 lg:mt-36">
           <SubHeading
             title="More websites"
-            text="Client sites and preview builds. Preview means the site is live but a form isn't connected yet; each card says which."
+            text="Client sites and preview builds. A preview is live, but its form isn't connected yet; each card says which."
           />
-          <Stagger className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+          <Stagger className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
             {more.map((p) => (
               <StaggerItem key={p.slug} className="h-full min-w-0">
                 <ProjectCard project={p} />
               </StaggerItem>
             ))}
             <StaggerItem className="h-full">
-              <Spotlight className="card relative flex h-full flex-col justify-between overflow-hidden p-8">
-                <div
-                  aria-hidden="true"
-                  className="absolute -right-24 -top-24 size-72 rounded-full opacity-70 blur-3xl"
-                  style={{ background: "radial-gradient(circle, var(--accent-glow), transparent 70%)" }}
-                />
+              <div className="flex h-full flex-col justify-between rounded-[10px] bg-[#1b4c8a] p-7 text-[#fffdf9] sm:p-8">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">Your project</p>
-                  <h3 className="mt-4 text-3xl font-semibold leading-tight text-fg">Your business could be next.</h3>
-                  <p className="mt-4 leading-relaxed text-muted">
-                    Need a website, a booking system or custom software? Rocky Tech builds them for local businesses,
-                    with a free, no-commitment quote.
+                  <h3 className="display text-[2rem] leading-tight">Need something like this?</h3>
+                  <p className="mt-4 leading-relaxed text-[#fffdf9]/85">
+                    Rocky Tech builds websites, booking systems and custom software for local businesses. Quotes are free
+                    and there&apos;s no commitment.
                   </p>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <ButtonLink href={site.rockyTech.buildUrl} icon="arrow-up-right" size="sm">
+                  <a
+                    href={site.rockyTech.buildUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-sm bg-[#fffdf9] text-[#1b4c8a] hover:bg-white"
+                  >
                     Start a project
-                  </ButtonLink>
-                  <ButtonLink href="/#contact" variant="ghost" size="sm">
-                    Talk to me
-                  </ButtonLink>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <a href="#contact" className="btn btn-sm border border-[#fffdf9]/40 text-[#fffdf9] hover:border-[#fffdf9]">
+                    Contact me
+                  </a>
                 </div>
-              </Spotlight>
+              </div>
             </StaggerItem>
           </Stagger>
         </div>
 
-        <div className="mt-28">
+        <div className="mt-24">
           <SubHeading
-            title="Engineering & open source"
-            text="Deeper technical work: a full booking platform on GitHub, AI search agents, and the CPU I built gate by gate for my diploma."
+            title="Engineering and coursework"
+            text="A booking platform on GitHub, AI search agents, and the CPU I built gate by gate for my diploma."
           />
-          <Stagger className="mt-10 grid gap-5 md:grid-cols-2" stagger={0.08}>
+          <Stagger className="mt-10 grid gap-5 md:grid-cols-2" stagger={0.07}>
             {engineering.map((p) => (
               <StaggerItem key={p.slug} className="h-full min-w-0">
                 <ProjectCard

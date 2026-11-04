@@ -304,31 +304,37 @@ export const architecture = {
   labs: [
     {
       id: "comparator",
+      lab: "Lab 2",
       name: "Comparator",
       text: "Compares two 2-bit numbers, AB and CD, and signals greater than, equal to or less than.",
     },
     {
       id: "decoder",
+      lab: "Lab 5",
       name: "Decoder",
       text: "A gate-level decoder that lights the right segments of a 7-segment display.",
     },
     {
       id: "flip-flop",
+      lab: "Lab 7",
       name: "Flip-flop",
       text: "An edge-triggered master-slave flip-flop made from two gated D latches.",
     },
     {
       id: "memory",
+      lab: "Lab 8",
       name: "Memory",
       text: "A memory block of four 4-bit registers, with the address chosen through a decoder.",
     },
     {
       id: "alu",
+      lab: "Lab 9",
       name: "ALU",
       text: "A 32-bit ALU that combines AND, OR and an adder, with a multiplexer picking the operation.",
     },
     {
       id: "cpu",
+      lab: "Lab 9",
       name: "CPU",
       text: "A single-cycle CPU: program counter, instruction ROM, register file, ALU, data RAM and sign extension, with an LED matrix for output.",
     },

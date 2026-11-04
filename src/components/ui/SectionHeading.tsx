@@ -1,35 +1,27 @@
+import type { ReactNode } from "react";
 import { Reveal } from "@/components/motion/Reveal";
-import { RevealText, type TextSegment } from "@/components/motion/RevealText";
 
-/** Small label, word-by-word title and an optional intro paragraph. */
+/** A serif section title with an optional intro, either stacked or side by side. */
 export function SectionHeading({
-  kicker,
   title,
   intro,
   className = "",
   align = "left",
 }: {
-  kicker: string;
-  title: TextSegment[];
-  intro?: string;
+  title: ReactNode;
+  intro?: ReactNode;
   className?: string;
   align?: "left" | "split";
 }) {
+  const heading = <h2 className="display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.05] text-fg">{title}</h2>;
+
   if (align === "split") {
     return (
-      <div className={`grid gap-8 lg:grid-cols-12 lg:items-end ${className}`}>
-        <div className="lg:col-span-7">
-          <Reveal>
-            <p className="kicker">{kicker}</p>
-          </Reveal>
-          <RevealText
-            segments={title}
-            className="mt-6 text-[clamp(2.3rem,5.4vw,4.4rem)] font-semibold leading-[1.02] text-fg"
-          />
-        </div>
+      <div className={`grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10 ${className}`}>
+        <Reveal className="lg:col-span-6">{heading}</Reveal>
         {intro && (
-          <Reveal className="lg:col-span-5" delay={0.15}>
-            <p className="max-w-xl text-lg leading-relaxed text-muted">{intro}</p>
+          <Reveal className="lg:col-span-6 lg:pb-1.5" delay={0.08}>
+            <p className="max-w-xl text-lg leading-relaxed text-fg-2">{intro}</p>
           </Reveal>
         )}
       </div>
@@ -38,16 +30,10 @@ export function SectionHeading({
 
   return (
     <div className={`max-w-3xl ${className}`}>
-      <Reveal>
-        <p className="kicker">{kicker}</p>
-      </Reveal>
-      <RevealText
-        segments={title}
-        className="mt-6 text-[clamp(2.3rem,5.4vw,4.4rem)] font-semibold leading-[1.02] text-fg"
-      />
+      <Reveal>{heading}</Reveal>
       {intro && (
-        <Reveal delay={0.15}>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
+        <Reveal delay={0.08}>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-fg-2">{intro}</p>
         </Reveal>
       )}
     </div>

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
 import {
-  FORM_NAME,
+  CONTACT_ENDPOINT,
   HONEYPOT,
   LIMITS,
   inquiryOptions,
@@ -16,7 +16,7 @@ import {
 } from "@/lib/contact";
 import { site } from "@/content/site";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "busy";
 type Field = Exclude<keyof ContactValues, "inquiry">;
 
 const EMPTY: ContactValues = { inquiry: "project", name: "", email: "", subject: "", message: "" };
@@ -46,7 +46,7 @@ export function ContactForm() {
     const value = e.target.value;
     setValues((v) => ({ ...v, [field]: value }));
     if (field !== "inquiry" && touched[field]) setErrors((er) => ({ ...er, [field]: validateField(field, value) }));
-    if (status === "error") setStatus("idle");
+    if (status === "error" || status === "busy") setStatus("idle");
   };
 
   const blur = (field: Field) => () => {
@@ -75,22 +75,32 @@ export function ContactForm() {
       message: values.message.trim(),
     };
 
-    // Bots fill hidden fields and submit instantly. Pretend it worked and send nothing.
-    if (honeypot.current?.value || Date.now() - startedAt.current < 2500) {
-      setSentTo({ name: clean.name, email: clean.email });
-      setStatus("sent");
-      return;
-    }
-
     setStatus("sending");
     try {
-      const body = new URLSearchParams({ "form-name": FORM_NAME, [HONEYPOT]: "", ...clean });
-      const res = await fetch("/__forms.html", {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...clean,
+          [HONEYPOT]: honeypot.current?.value ?? "",
+          elapsedMs: Date.now() - startedAt.current,
+        }),
       });
-      if (!res.ok) throw new Error(`Form endpoint responded ${res.status}`);
+      if (res.status === 422) {
+        // The server found a problem the browser missed: show it on the right field.
+        const data = (await res.json().catch(() => ({}))) as { fields?: ContactErrors };
+        const fields = data.fields ?? {};
+        setErrors(fields);
+        setStatus("idle");
+        const bad = ORDER.find((f) => fields[f]);
+        if (bad) fieldRefs.current[bad]?.focus();
+        return;
+      }
+      if (res.status === 429) {
+        setStatus("busy");
+        return;
+      }
+      if (!res.ok) throw new Error(`Contact endpoint responded ${res.status}`);
       setSentTo({ name: clean.name, email: clean.email });
       setValues(EMPTY);
       setTouched({});
@@ -102,8 +112,8 @@ export function ContactForm() {
   };
 
   const inputClass = (field: Field) =>
-    `w-full rounded-xl border bg-surface-2 px-4 text-[15px] text-fg placeholder:text-muted/70 outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:bg-surface focus:shadow-[0_0_0_4px_var(--accent-soft)] ${
-      errors[field] && touched[field] ? "border-danger/70 focus:border-danger" : "border-line focus:border-accent"
+    `w-full rounded-md border bg-surface px-4 text-base text-fg placeholder:text-muted/70 outline-none transition-[border-color,box-shadow] duration-200 focus:shadow-[0_0_0_3px_var(--accent-soft)] ${
+      errors[field] && touched[field] ? "border-danger/70 focus:border-danger" : "border-line-strong focus:border-accent"
     }`;
 
   const fieldError = (field: Field) =>
@@ -120,10 +130,10 @@ export function ContactForm() {
     ) : null;
 
   const described = (field: Field) => (errors[field] && touched[field] ? `${id}-${field}-error` : undefined);
-  const labelClass = "mb-2 block font-mono text-[11px] uppercase tracking-[0.14em] text-muted";
+  const labelClass = "mb-2 block text-[15px] font-semibold text-fg";
 
   return (
-    <div className="card relative overflow-hidden p-6 sm:p-9">
+    <div className="card relative overflow-hidden bg-surface p-6 shadow-[0_30px_60px_-30px_rgb(0_0_0_/_0.5)] sm:p-9">
       <AnimatePresence mode="wait" initial={false}>
         {status === "sent" ? (
           <motion.div
@@ -137,12 +147,12 @@ export function ContactForm() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="flex min-h-[520px] flex-col items-center justify-center text-center outline-none"
           >
-            <span className="grid size-16 place-items-center rounded-full bg-signal/15 text-signal shadow-[0_0_40px_-6px_var(--signal)]">
+            <span className="grid size-16 place-items-center rounded-full bg-signal/15 text-signal">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <motion.path d="M20 6 9 17l-5-5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.2 }} />
               </svg>
             </span>
-            <h3 className="mt-7 text-2xl font-semibold text-fg">Message sent</h3>
+            <h3 className="display mt-7 text-3xl text-fg">Message sent</h3>
             <p className="mt-3 max-w-sm leading-relaxed text-muted">
               Thanks{sentTo.name ? `, ${sentTo.name.split(" ")[0]}` : ""}. I read every message myself and will reply to{" "}
               <span className="text-fg-2">{sentTo.email}</span>.
@@ -154,7 +164,6 @@ export function ContactForm() {
         ) : (
           <motion.form
             key="form"
-            name={FORM_NAME}
             method="POST"
             noValidate
             onSubmit={onSubmit}
@@ -164,7 +173,6 @@ export function ContactForm() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             aria-describedby={`${id}-note`}
           >
-            <input type="hidden" name="form-name" value={FORM_NAME} />
             {/* Honeypot: hidden from people, irresistible to bots */}
             <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
               <label>
@@ -181,15 +189,15 @@ export function ContactForm() {
                   return (
                     <label
                       key={o.value}
-                      className={`relative flex h-11 cursor-pointer items-center justify-center rounded-xl border px-3 text-sm transition-colors duration-300 has-[:focus-visible]:shadow-[0_0_0_4px_var(--accent-soft)] ${
-                        checked ? "border-accent text-fg" : "border-line text-muted hover:border-line-strong hover:text-fg"
+                      className={`relative flex h-11 cursor-pointer items-center justify-center rounded-md border px-3 text-[15px] transition-colors duration-200 has-[:focus-visible]:shadow-[0_0_0_3px_var(--accent-soft)] ${
+                        checked ? "border-accent font-semibold text-fg" : "border-line-strong text-fg-2 hover:border-fg hover:text-fg"
                       }`}
                     >
                       <input type="radio" name="inquiry" value={o.value} checked={checked} onChange={update("inquiry")} className="sr-only" />
                       {checked && (
                         <motion.span
                           layoutId={`${id}-inquiry`}
-                          className="absolute inset-0 -z-0 rounded-[11px] bg-accent-soft"
+                          className="absolute inset-0 -z-0 rounded-[5px] bg-accent-soft"
                           transition={{ type: "spring", stiffness: 420, damping: 34 }}
                         />
                       )}
@@ -279,7 +287,7 @@ export function ContactForm() {
                 <label htmlFor={`${id}-message`} className={labelClass}>
                   Message
                 </label>
-                <span className={`font-mono text-[11px] ${values.message.length > LIMITS.message.max ? "text-danger" : "text-muted"}`}>
+                <span className={`text-sm ${values.message.length > LIMITS.message.max ? "text-danger" : "text-muted"}`}>
                   {values.message.length}/{LIMITS.message.max}
                 </span>
               </div>
@@ -325,7 +333,7 @@ export function ContactForm() {
             </div>
 
             <AnimatePresence>
-              {status === "error" && (
+              {(status === "error" || status === "busy") && (
                 <motion.div
                   role="alert"
                   initial={{ opacity: 0, height: 0 }}
@@ -333,10 +341,12 @@ export function ContactForm() {
                   exit={{ opacity: 0, height: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-5 flex flex-col gap-3 rounded-xl border border-danger/40 bg-danger/10 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+                  <div className="mt-5 flex flex-col gap-3 rounded-md border border-danger/40 bg-danger/5 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
                     <p className="flex items-center gap-2 text-fg">
                       <Icon name="alert" size={16} className="shrink-0 text-danger" />
-                      Your message couldn&apos;t be sent just now.
+                      {status === "busy"
+                        ? "That's a lot of messages in a short time. Please wait a few minutes, or email me."
+                        : "Your message couldn't be sent just now."}
                     </p>
                     <a href={mailtoFallback(site.email, values)} className="btn btn-ghost btn-sm shrink-0">
                       <Icon name="mail" size={15} /> Email it instead

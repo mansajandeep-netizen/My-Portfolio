@@ -1,10 +1,16 @@
 # The site is a static Next.js export: `npm run build` writes plain HTML/CSS/JS to out/.
+# The contact form is handled by a Netlify Function in netlify/functions/.
 [build]
   command = "npm run build"
   publish = "out"
 
 [build.environment]
   NODE_VERSION = "22"
+
+# The contact form backend (POST /api/contact). See netlify/functions/contact.mts for its settings.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/*"

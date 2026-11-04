@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 const TOKEN = /(\/\/.*$)|\b(export|const|async|await|if|return|new)\b|\b(\d+)\b|("[^"]*")|\b([A-Za-z_]\w*)(?=\()/g;
 
-/** Tiny syntax highlighter for the decorative code snippets. */
+/** Tiny syntax highlighter for code snippets. */
 export function highlight(line: string): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
@@ -22,17 +22,14 @@ export function highlight(line: string): ReactNode[] {
   return out;
 }
 
-export function CodeBlock({ lines, caretLine, className = "" }: { lines: string[]; caretLine?: number; className?: string }) {
+export function CodeBlock({ lines, className = "" }: { lines: string[]; className?: string }) {
   return (
-    <pre className={`overflow-x-auto font-mono text-[10px] leading-[1.75] text-fg-2 sm:text-[12.5px] ${className}`}>
+    <pre className={`overflow-x-auto font-mono text-[11px] leading-[1.75] text-fg-2 sm:text-[12.5px] ${className}`}>
       <code>
         {lines.map((line, i) => (
           <span key={i} className="flex">
             <span className="tok-dim mr-4 inline-block w-4 shrink-0 select-none text-right">{i + 1}</span>
-            <span className="code-line">
-              {highlight(line)}
-              {caretLine === i && <span className="caret" aria-hidden="true" />}
-            </span>
+            <span className="code-line">{highlight(line)}</span>
           </span>
         ))}
       </code>

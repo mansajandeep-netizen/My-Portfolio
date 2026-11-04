@@ -6,162 +6,162 @@
   
    viewBox="-113 98 617 640">
 <g stroke-linecap="square">
-<path d="M 140,140 L 150,140 L 160,140" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<path d="M 160,160 L 150,160" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<path d="M 160,180 L 150,180" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<path d="M 160,200 L 150,200" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<path d="M 160,160 L 280,160 L 280,180 L 440,180" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
-<path d="M 340,460 L 340,640 L 440,640" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
-<path d="M -80,560 L -20,560 L -20,520" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
-<path d="M -40,320 L 80,320 L 80,340 L 340,340 L 340,460 L 440,460" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
-<path d="M 160,180 L 240,180 L 240,120 L 300,120 L 300,160 L 440,160" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
-<path d="M 160,200 L 220,200 L 220,100 L 320,100 L 320,120 L 440,120" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
-<path d="M 80,140 L 140,140" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
-<path d="M 160,140 L 260,140 L 260,200 L 440,200" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
-<path d="M 440,140 L 340,140 L 340,300 L 440,300" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
-<path d="M 340,300 L 340,340" stroke="#6f8fff" stroke-width="4.2" fill="none"/>
+<path d="M 140,140 L 150,140 L 160,140" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<path d="M 160,160 L 150,160" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<path d="M 160,180 L 150,180" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<path d="M 160,200 L 150,200" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<path d="M 160,160 L 280,160 L 280,180 L 440,180" stroke="#14573f" stroke-width="2.8" fill="none"/>
+<path d="M 340,460 L 340,640 L 440,640" stroke="#14573f" stroke-width="2.8" fill="none"/>
+<path d="M -80,560 L -20,560 L -20,520" stroke="#14573f" stroke-width="2.8" fill="none"/>
+<path d="M -40,320 L 80,320 L 80,340 L 340,340 L 340,460 L 440,460" stroke="#14573f" stroke-width="2.8" fill="none"/>
+<path d="M 160,180 L 240,180 L 240,120 L 300,120 L 300,160 L 440,160" stroke="#14573f" stroke-width="2.8" fill="none"/>
+<path d="M 160,200 L 220,200 L 220,100 L 320,100 L 320,120 L 440,120" stroke="#14573f" stroke-width="2.8" fill="none"/>
+<path d="M 80,140 L 140,140" stroke="#14573f" stroke-width="2.8" fill="none"/>
+<path d="M 160,140 L 260,140 L 260,200 L 440,200" stroke="#14573f" stroke-width="2.8" fill="none"/>
+<path d="M 440,140 L 340,140 L 340,300 L 440,300" stroke="#14573f" stroke-width="2.8" fill="none"/>
+<path d="M 340,300 L 340,340" stroke="#14573f" stroke-width="2.8" fill="none"/>
 <g>
-<circle cx="340.0" cy="340.0" r="4.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="340.0" cy="300.0" r="4.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="340.0" cy="460.0" r="4.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
+<circle cx="340.0" cy="340.0" r="4.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="340.0" cy="300.0" r="4.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="340.0" cy="460.0" r="4.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
 </g>
 <g>
-<path d="M 441,106 L 499,106 L 499,214 L 441,214 Z" stroke="#141c30" stroke-width="0.0" fill="#141c30" fill-opacity="0.7843137254901961"/>
-<path d="M 441,106 L 499,106 L 499,214 L 441,214 Z" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<text text-anchor="start" x="444.0" y="126.75" fill="#6b768d" style="font-size:18px">Q3</text>
-<path d="M 441,147 L 448,140 L 441,133" stroke="#c8ccd6" stroke-width="2.2" fill="none"/>
-<text text-anchor="start" x="451.0" y="146.75" fill="#6b768d" style="font-size:18px">CLK</text>
-<text text-anchor="start" x="444.0" y="166.75" fill="#6b768d" style="font-size:18px">Q2</text>
-<text text-anchor="start" x="444.0" y="186.75" fill="#6b768d" style="font-size:18px">Q1</text>
-<text text-anchor="start" x="444.0" y="206.75" fill="#6b768d" style="font-size:18px">Q0</text>
-<text text-anchor="end" x="496.0" y="126.75" fill="#6b768d" style="font-size:18px">D0</text>
-<text text-anchor="end" x="496.0" y="146.75" fill="#6b768d" style="font-size:18px">D1</text>
-<text text-anchor="end" x="496.0" y="166.75" fill="#6b768d" style="font-size:18px">D2</text>
-<text text-anchor="end" x="496.0" y="186.75" fill="#6b768d" style="font-size:18px">D3</text>
-<text text-anchor="middle" x="470.0" y="231.5" fill="#6b768d" style="font-size:18px">memory</text>
-<circle cx="440.0" cy="120.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="140.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="160.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="180.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="200.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="500.0" cy="120.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="140.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="160.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="180.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<path d="M 441,106 L 499,106 L 499,214 L 441,214 Z" stroke="#f5eedb" stroke-width="0.0" fill="#f5eedb" fill-opacity="0.7843137254901961"/>
+<path d="M 441,106 L 499,106 L 499,214 L 441,214 Z" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<text text-anchor="start" x="444.0" y="126.75" fill="#6b726d" style="font-size:18px">Q3</text>
+<path d="M 441,147 L 448,140 L 441,133" stroke="#2a302c" stroke-width="1.4" fill="none"/>
+<text text-anchor="start" x="451.0" y="146.75" fill="#6b726d" style="font-size:18px">CLK</text>
+<text text-anchor="start" x="444.0" y="166.75" fill="#6b726d" style="font-size:18px">Q2</text>
+<text text-anchor="start" x="444.0" y="186.75" fill="#6b726d" style="font-size:18px">Q1</text>
+<text text-anchor="start" x="444.0" y="206.75" fill="#6b726d" style="font-size:18px">Q0</text>
+<text text-anchor="end" x="496.0" y="126.75" fill="#6b726d" style="font-size:18px">D0</text>
+<text text-anchor="end" x="496.0" y="146.75" fill="#6b726d" style="font-size:18px">D1</text>
+<text text-anchor="end" x="496.0" y="166.75" fill="#6b726d" style="font-size:18px">D2</text>
+<text text-anchor="end" x="496.0" y="186.75" fill="#6b726d" style="font-size:18px">D3</text>
+<text text-anchor="middle" x="470.0" y="231.5" fill="#6b726d" style="font-size:18px">memory</text>
+<circle cx="440.0" cy="120.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="140.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="160.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="180.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="200.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="500.0" cy="120.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="140.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="160.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="180.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 <g>
-<path d="M 441,266 L 499,266 L 499,374 L 441,374 Z" stroke="#141c30" stroke-width="0.0" fill="#141c30" fill-opacity="0.7843137254901961"/>
-<path d="M 441,266 L 499,266 L 499,374 L 441,374 Z" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<text text-anchor="start" x="444.0" y="286.75" fill="#6b768d" style="font-size:18px">Q3</text>
-<path d="M 441,307 L 448,300 L 441,293" stroke="#c8ccd6" stroke-width="2.2" fill="none"/>
-<text text-anchor="start" x="451.0" y="306.75" fill="#6b768d" style="font-size:18px">CLK</text>
-<text text-anchor="start" x="444.0" y="326.75" fill="#6b768d" style="font-size:18px">Q2</text>
-<text text-anchor="start" x="444.0" y="346.75" fill="#6b768d" style="font-size:18px">Q1</text>
-<text text-anchor="start" x="444.0" y="366.75" fill="#6b768d" style="font-size:18px">Q0</text>
-<text text-anchor="end" x="496.0" y="286.75" fill="#6b768d" style="font-size:18px">D0</text>
-<text text-anchor="end" x="496.0" y="306.75" fill="#6b768d" style="font-size:18px">D1</text>
-<text text-anchor="end" x="496.0" y="326.75" fill="#6b768d" style="font-size:18px">D2</text>
-<text text-anchor="end" x="496.0" y="346.75" fill="#6b768d" style="font-size:18px">D3</text>
-<text text-anchor="middle" x="470.0" y="391.5" fill="#6b768d" style="font-size:18px">memory</text>
-<circle cx="440.0" cy="280.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="300.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="320.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="340.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="360.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="500.0" cy="280.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="300.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="320.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="340.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<path d="M 441,266 L 499,266 L 499,374 L 441,374 Z" stroke="#f5eedb" stroke-width="0.0" fill="#f5eedb" fill-opacity="0.7843137254901961"/>
+<path d="M 441,266 L 499,266 L 499,374 L 441,374 Z" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<text text-anchor="start" x="444.0" y="286.75" fill="#6b726d" style="font-size:18px">Q3</text>
+<path d="M 441,307 L 448,300 L 441,293" stroke="#2a302c" stroke-width="1.4" fill="none"/>
+<text text-anchor="start" x="451.0" y="306.75" fill="#6b726d" style="font-size:18px">CLK</text>
+<text text-anchor="start" x="444.0" y="326.75" fill="#6b726d" style="font-size:18px">Q2</text>
+<text text-anchor="start" x="444.0" y="346.75" fill="#6b726d" style="font-size:18px">Q1</text>
+<text text-anchor="start" x="444.0" y="366.75" fill="#6b726d" style="font-size:18px">Q0</text>
+<text text-anchor="end" x="496.0" y="286.75" fill="#6b726d" style="font-size:18px">D0</text>
+<text text-anchor="end" x="496.0" y="306.75" fill="#6b726d" style="font-size:18px">D1</text>
+<text text-anchor="end" x="496.0" y="326.75" fill="#6b726d" style="font-size:18px">D2</text>
+<text text-anchor="end" x="496.0" y="346.75" fill="#6b726d" style="font-size:18px">D3</text>
+<text text-anchor="middle" x="470.0" y="391.5" fill="#6b726d" style="font-size:18px">memory</text>
+<circle cx="440.0" cy="280.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="300.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="320.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="340.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="360.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="500.0" cy="280.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="300.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="320.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="340.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 <g>
-<path d="M 441,426 L 499,426 L 499,534 L 441,534 Z" stroke="#141c30" stroke-width="0.0" fill="#141c30" fill-opacity="0.7843137254901961"/>
-<path d="M 441,426 L 499,426 L 499,534 L 441,534 Z" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<text text-anchor="start" x="444.0" y="446.75" fill="#6b768d" style="font-size:18px">Q3</text>
-<path d="M 441,467 L 448,460 L 441,453" stroke="#c8ccd6" stroke-width="2.2" fill="none"/>
-<text text-anchor="start" x="451.0" y="466.75" fill="#6b768d" style="font-size:18px">CLK</text>
-<text text-anchor="start" x="444.0" y="486.75" fill="#6b768d" style="font-size:18px">Q2</text>
-<text text-anchor="start" x="444.0" y="506.75" fill="#6b768d" style="font-size:18px">Q1</text>
-<text text-anchor="start" x="444.0" y="526.75" fill="#6b768d" style="font-size:18px">Q0</text>
-<text text-anchor="end" x="496.0" y="446.75" fill="#6b768d" style="font-size:18px">D0</text>
-<text text-anchor="end" x="496.0" y="466.75" fill="#6b768d" style="font-size:18px">D1</text>
-<text text-anchor="end" x="496.0" y="486.75" fill="#6b768d" style="font-size:18px">D2</text>
-<text text-anchor="end" x="496.0" y="506.75" fill="#6b768d" style="font-size:18px">D3</text>
-<text text-anchor="middle" x="470.0" y="551.5" fill="#6b768d" style="font-size:18px">memory</text>
-<circle cx="440.0" cy="440.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="460.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="480.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="500.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="520.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="500.0" cy="440.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="460.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="480.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="500.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<path d="M 441,426 L 499,426 L 499,534 L 441,534 Z" stroke="#f5eedb" stroke-width="0.0" fill="#f5eedb" fill-opacity="0.7843137254901961"/>
+<path d="M 441,426 L 499,426 L 499,534 L 441,534 Z" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<text text-anchor="start" x="444.0" y="446.75" fill="#6b726d" style="font-size:18px">Q3</text>
+<path d="M 441,467 L 448,460 L 441,453" stroke="#2a302c" stroke-width="1.4" fill="none"/>
+<text text-anchor="start" x="451.0" y="466.75" fill="#6b726d" style="font-size:18px">CLK</text>
+<text text-anchor="start" x="444.0" y="486.75" fill="#6b726d" style="font-size:18px">Q2</text>
+<text text-anchor="start" x="444.0" y="506.75" fill="#6b726d" style="font-size:18px">Q1</text>
+<text text-anchor="start" x="444.0" y="526.75" fill="#6b726d" style="font-size:18px">Q0</text>
+<text text-anchor="end" x="496.0" y="446.75" fill="#6b726d" style="font-size:18px">D0</text>
+<text text-anchor="end" x="496.0" y="466.75" fill="#6b726d" style="font-size:18px">D1</text>
+<text text-anchor="end" x="496.0" y="486.75" fill="#6b726d" style="font-size:18px">D2</text>
+<text text-anchor="end" x="496.0" y="506.75" fill="#6b726d" style="font-size:18px">D3</text>
+<text text-anchor="middle" x="470.0" y="551.5" fill="#6b726d" style="font-size:18px">memory</text>
+<circle cx="440.0" cy="440.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="460.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="480.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="500.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="520.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="500.0" cy="440.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="460.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="480.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="500.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 <g>
-<path d="M 441,606 L 499,606 L 499,714 L 441,714 Z" stroke="#141c30" stroke-width="0.0" fill="#141c30" fill-opacity="0.7843137254901961"/>
-<path d="M 441,606 L 499,606 L 499,714 L 441,714 Z" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<text text-anchor="start" x="444.0" y="626.75" fill="#6b768d" style="font-size:18px">Q3</text>
-<path d="M 441,647 L 448,640 L 441,633" stroke="#c8ccd6" stroke-width="2.2" fill="none"/>
-<text text-anchor="start" x="451.0" y="646.75" fill="#6b768d" style="font-size:18px">CLK</text>
-<text text-anchor="start" x="444.0" y="666.75" fill="#6b768d" style="font-size:18px">Q2</text>
-<text text-anchor="start" x="444.0" y="686.75" fill="#6b768d" style="font-size:18px">Q1</text>
-<text text-anchor="start" x="444.0" y="706.75" fill="#6b768d" style="font-size:18px">Q0</text>
-<text text-anchor="end" x="496.0" y="626.75" fill="#6b768d" style="font-size:18px">D0</text>
-<text text-anchor="end" x="496.0" y="646.75" fill="#6b768d" style="font-size:18px">D1</text>
-<text text-anchor="end" x="496.0" y="666.75" fill="#6b768d" style="font-size:18px">D2</text>
-<text text-anchor="end" x="496.0" y="686.75" fill="#6b768d" style="font-size:18px">D3</text>
-<text text-anchor="middle" x="470.0" y="731.5" fill="#6b768d" style="font-size:18px">memory</text>
-<circle cx="440.0" cy="620.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="640.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="660.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="680.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="440.0" cy="700.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="500.0" cy="620.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="640.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="660.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="500.0" cy="680.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<path d="M 441,606 L 499,606 L 499,714 L 441,714 Z" stroke="#f5eedb" stroke-width="0.0" fill="#f5eedb" fill-opacity="0.7843137254901961"/>
+<path d="M 441,606 L 499,606 L 499,714 L 441,714 Z" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<text text-anchor="start" x="444.0" y="626.75" fill="#6b726d" style="font-size:18px">Q3</text>
+<path d="M 441,647 L 448,640 L 441,633" stroke="#2a302c" stroke-width="1.4" fill="none"/>
+<text text-anchor="start" x="451.0" y="646.75" fill="#6b726d" style="font-size:18px">CLK</text>
+<text text-anchor="start" x="444.0" y="666.75" fill="#6b726d" style="font-size:18px">Q2</text>
+<text text-anchor="start" x="444.0" y="686.75" fill="#6b726d" style="font-size:18px">Q1</text>
+<text text-anchor="start" x="444.0" y="706.75" fill="#6b726d" style="font-size:18px">Q0</text>
+<text text-anchor="end" x="496.0" y="626.75" fill="#6b726d" style="font-size:18px">D0</text>
+<text text-anchor="end" x="496.0" y="646.75" fill="#6b726d" style="font-size:18px">D1</text>
+<text text-anchor="end" x="496.0" y="666.75" fill="#6b726d" style="font-size:18px">D2</text>
+<text text-anchor="end" x="496.0" y="686.75" fill="#6b726d" style="font-size:18px">D3</text>
+<text text-anchor="middle" x="470.0" y="731.5" fill="#6b726d" style="font-size:18px">memory</text>
+<circle cx="440.0" cy="620.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="640.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="660.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="680.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="440.0" cy="700.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="500.0" cy="620.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="640.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="660.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="500.0" cy="680.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 <g>
-<path d="M 49,125 L 79,125 L 79,155 L 49,155 Z" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<circle cx="64.0" cy="140.0" r="9.0" stroke="#c8ccd6" stroke-width="4.2" fill="none" />
-<circle cx="80.0" cy="140.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<path d="M 49,125 L 79,125 L 79,155 L 49,155 Z" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<circle cx="64.0" cy="140.0" r="9.0" stroke="#2a302c" stroke-width="2.8" fill="none" />
+<circle cx="80.0" cy="140.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 <g>
-<text text-anchor="end" x="138.0" y="137.0" fill="#6b768d" style="font-size:12px">0-3</text>
-<text text-anchor="start" x="162.0" y="137.0" fill="#6b768d" style="font-size:12px">0</text>
-<text text-anchor="start" x="162.0" y="157.0" fill="#6b768d" style="font-size:12px">1</text>
-<text text-anchor="start" x="162.0" y="177.0" fill="#6b768d" style="font-size:12px">2</text>
-<text text-anchor="start" x="162.0" y="197.0" fill="#6b768d" style="font-size:12px">3</text>
-<path d="M 148,138 L 152,138 L 152,202 L 148,202 Z" stroke="#c8ccd6" stroke-width="4.2" fill="#c8ccd6" fill-opacity="1.0"/>
-<circle cx="140.0" cy="140.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="160.0" cy="140.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="160.0" cy="160.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="160.0" cy="180.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="160.0" cy="200.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<text text-anchor="end" x="138.0" y="137.0" fill="#6b726d" style="font-size:12px">0-3</text>
+<text text-anchor="start" x="162.0" y="137.0" fill="#6b726d" style="font-size:12px">0</text>
+<text text-anchor="start" x="162.0" y="157.0" fill="#6b726d" style="font-size:12px">1</text>
+<text text-anchor="start" x="162.0" y="177.0" fill="#6b726d" style="font-size:12px">2</text>
+<text text-anchor="start" x="162.0" y="197.0" fill="#6b726d" style="font-size:12px">3</text>
+<path d="M 148,138 L 152,138 L 152,202 L 148,202 Z" stroke="#2a302c" stroke-width="2.8" fill="#2a302c" fill-opacity="1.0"/>
+<circle cx="140.0" cy="140.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="160.0" cy="140.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="160.0" cy="160.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="160.0" cy="180.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="160.0" cy="200.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 <g>
-<path d="M -71,305 L -41,305 L -41,335 L -71,335 Z" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<path d="M -65,325 L -60,325 L -60,315 L -55,315 L -55,325 L -50,325 L -50,315 L -45,315" stroke="#c8ccd6" stroke-width="2.2" fill="none"/>
-<circle cx="-40.0" cy="320.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<path d="M -71,305 L -41,305 L -41,335 L -71,335 Z" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<path d="M -65,325 L -60,325 L -60,315 L -55,315 L -55,325 L -50,325 L -50,315 L -45,315" stroke="#2a302c" stroke-width="1.4" fill="none"/>
+<circle cx="-40.0" cy="320.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 <g>
-<path d="M -39,465 L -1,456 L -1,524 L -39,515 Z" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<text text-anchor="end" x="-3.0" y="475.5" fill="#6b768d" style="font-size:18px">0</text>
-<circle cx="-20.0" cy="520.0" r="2.0" stroke="#6f8fff" stroke-width="4.2" fill="#6f8fff" />
-<circle cx="0.0" cy="460.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="0.0" cy="480.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="0.0" cy="500.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
-<circle cx="0.0" cy="520.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<path d="M -39,465 L -1,456 L -1,524 L -39,515 Z" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<text text-anchor="end" x="-3.0" y="475.5" fill="#6b726d" style="font-size:18px">0</text>
+<circle cx="-20.0" cy="520.0" r="2.0" stroke="#14573f" stroke-width="2.8" fill="#14573f" />
+<circle cx="0.0" cy="460.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="0.0" cy="480.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="0.0" cy="500.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
+<circle cx="0.0" cy="520.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 <g>
-<path d="M -111,545 L -81,545 L -81,575 L -111,575 Z" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<circle cx="-96.0" cy="560.0" r="9.0" stroke="#c8ccd6" stroke-width="4.2" fill="none" />
-<circle cx="-80.0" cy="560.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<path d="M -111,545 L -81,545 L -81,575 L -111,575 Z" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<circle cx="-96.0" cy="560.0" r="9.0" stroke="#2a302c" stroke-width="2.8" fill="none" />
+<circle cx="-80.0" cy="560.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 <g>
-<path d="M -71,365 L -41,365 L -41,395 L -71,395 Z" stroke="#c8ccd6" stroke-width="4.2" fill="none"/>
-<circle cx="-56.0" cy="380.0" r="9.0" stroke="#c8ccd6" stroke-width="4.2" fill="none" />
-<circle cx="-40.0" cy="380.0" r="2.0" stroke="#f2b65a" stroke-width="4.2" fill="#f2b65a" />
+<path d="M -71,365 L -41,365 L -41,395 L -71,395 Z" stroke="#2a302c" stroke-width="2.8" fill="none"/>
+<circle cx="-56.0" cy="380.0" r="9.0" stroke="#2a302c" stroke-width="2.8" fill="none" />
+<circle cx="-40.0" cy="380.0" r="2.0" stroke="#b0601c" stroke-width="2.8" fill="#b0601c" />
 </g>
 </g>
 </svg>

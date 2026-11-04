@@ -5,9 +5,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { Monogram } from "@/components/ui/Monogram";
 import { nav, site } from "@/content/site";
-import { ThemeToggle } from "./ThemeToggle";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -20,11 +18,11 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // Glass background once scrolled; hide while scrolling down, show again on the way up.
+  // Solid background once scrolled; hide while scrolling down, show again on the way up.
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 24);
+    setScrolled(y > 12);
     setHidden(y > 560 && y > prev + 2);
     if (y < prev - 2) setHidden(false);
   });
@@ -68,69 +66,62 @@ export function Header() {
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-50"
-        animate={{ y: hidden && !open ? -110 : 0 }}
-        transition={{ duration: 0.45, ease: EASE }}
+        className={`fixed inset-x-0 top-0 z-50 border-b text-fg transition-[background-color,border-color] duration-300 ${
+          scrolled ? "border-line bg-bg/95 backdrop-blur-sm" : "border-transparent bg-transparent"
+        }`}
+        animate={{ y: hidden && !open ? -90 : 0 }}
+        transition={{ duration: 0.4, ease: EASE }}
       >
-        <div className="container-x">
-          <div
-            className={`mt-3 flex h-16 items-center justify-between gap-4 rounded-full border pl-3 pr-2 transition-[background-color,border-color,box-shadow] duration-500 ${
-              scrolled ? "glass border-line shadow-[var(--shadow)]" : "border-transparent"
-            }`}
-          >
-            <Link href="/#top" className="group flex items-center gap-3 rounded-full pr-2" aria-label={`${site.name}, back to top`}>
-              <Monogram size={36} className="transition-transform duration-500 group-hover:rotate-[-6deg]" />
-              <span className="hidden text-[15px] font-semibold tracking-tight text-fg sm:block">{site.name}</span>
+        <div className="container-x flex h-[68px] items-center justify-between gap-6">
+          <Link href="/#top" className="display text-[1.35rem] leading-none" aria-label={`${site.name}, back to top`}>
+            {site.name}
+          </Link>
+
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-7">
+              {nav.map((item) => {
+                const isActive = active === item.id;
+                return (
+                  <li key={item.id} className="relative">
+                    <Link
+                      href={`/#${item.id}`}
+                      aria-current={isActive ? "true" : undefined}
+                      className={`block py-2 text-[15px] transition-colors duration-200 ${
+                        isActive ? "text-fg" : "text-fg-2 hover:text-fg"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-line"
+                        className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-accent"
+                        transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                      />
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link href="/#contact" className="btn btn-primary btn-sm hidden sm:inline-flex">
+              Get in touch
             </Link>
-
-            <nav aria-label="Main" className="hidden lg:block">
-              <ul className="flex items-center gap-1">
-                {nav.map((item) => {
-                  const isActive = active === item.id;
-                  return (
-                    <li key={item.id} className="relative">
-                      <Link
-                        href={`/#${item.id}`}
-                        aria-current={isActive ? "true" : undefined}
-                        className={`relative z-10 block rounded-full px-4 py-2 text-sm transition-colors duration-300 ${
-                          isActive ? "text-fg" : "text-muted hover:text-fg"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                      {isActive && (
-                        <motion.span
-                          layoutId="nav-pill"
-                          className="absolute inset-0 rounded-full border border-line-strong bg-surface-2"
-                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                        />
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-            <div className="flex items-center gap-2">
-              <ThemeToggle />
-              <Link href="/#contact" className="btn btn-primary btn-sm hidden sm:inline-flex">
-                <span>Let&apos;s talk</span>
-                <Icon name="arrow-right" size={16} className="btn-arrow" />
-              </Link>
-              <button
-                ref={toggleRef}
-                type="button"
-                onClick={() => setOpen(true)}
-                aria-label="Open menu"
-                aria-expanded={open}
-                aria-controls="mobile-menu"
-                className="grid size-10 place-items-center rounded-full border border-line text-fg lg:hidden"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                  <path d="M4 8h16M4 16h10" />
-                </svg>
-              </button>
-            </div>
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="grid size-10 place-items-center rounded-md border border-line-strong bg-bg/70 lg:hidden"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 8h16M4 16h16" />
+              </svg>
+            </button>
           </div>
         </div>
       </motion.header>
@@ -143,57 +134,50 @@ export function Header() {
             aria-modal="true"
             aria-label="Menu"
             className="fixed inset-0 z-[70] flex flex-col bg-bg lg:hidden"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
           >
-            <div className="container-x flex h-[76px] items-center justify-between pt-3">
-              <span className="flex items-center gap-3">
-                <Monogram size={36} />
-                <span className="text-[15px] font-semibold tracking-tight">{site.name}</span>
-              </span>
+            <div className="container-x flex h-[68px] items-center justify-between border-b border-line">
+              <span className="display text-[1.35rem] leading-none">{site.name}</span>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="grid size-10 place-items-center rounded-full border border-line text-fg"
+                className="grid size-10 place-items-center rounded-md border border-line-strong text-fg"
               >
                 <Icon name="x" size={18} />
               </button>
             </div>
             <nav aria-label="Mobile" className="container-x flex flex-1 flex-col justify-center">
-              <ul className="space-y-1">
+              <ul className="divide-y divide-line">
                 {nav.map((item, i) => (
                   <motion.li
                     key={item.id}
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.25 + i * 0.06, duration: 0.6, ease: EASE }}
+                    transition={{ delay: 0.06 + i * 0.04, duration: 0.45, ease: EASE }}
                   >
                     <Link
                       href={`/#${item.id}`}
                       onClick={() => setOpen(false)}
-                      className="group flex items-baseline gap-4 py-2 text-[clamp(2.2rem,10vw,3.5rem)] font-semibold tracking-tight text-fg"
+                      className="display flex items-center justify-between py-4 text-[2rem] text-fg"
                     >
-                      <span className="transition-transform duration-500 group-hover:translate-x-2">{item.label}</span>
+                      {item.label}
+                      <Icon name="arrow-right" size={20} className="text-muted" />
                     </Link>
                   </motion.li>
                 ))}
               </ul>
             </nav>
-            <motion.div
-              className="container-x space-y-2 pb-10 text-sm text-muted"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-            >
-              <a href={`mailto:${site.email}`} className="block text-fg">
+            <div className="container-x space-y-1 pb-10 text-[15px] text-fg-2">
+              <a href={`mailto:${site.email}`} className="link block">
                 {site.email}
               </a>
-              <p>{site.location}</p>
-            </motion.div>
+              <p className="text-muted">{site.location}</p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

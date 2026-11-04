@@ -1,8 +1,10 @@
 /**
- * Contact form rules. The form is handled by Netlify Forms (see public/__forms.html), which adds
- * server-side spam filtering on top of the honeypot field below.
+ * Contact form rules, shared by the form in the browser and the backend in
+ * netlify/functions/contact.mts, so both check messages the same way.
  */
-export const FORM_NAME = "contact";
+export const CONTACT_ENDPOINT = "/api/contact";
+
+/** Hidden field that people never see but bots fill in. */
 export const HONEYPOT = "company-website";
 
 export const inquiryOptions = [

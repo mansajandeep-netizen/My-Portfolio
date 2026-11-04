@@ -1,56 +1,50 @@
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { Spotlight } from "@/components/motion/Tilt";
-import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { expertise } from "@/content/expertise";
 
-const span: Record<string, string> = {
-  frontend: "lg:col-span-3",
-  backend: "lg:col-span-3",
-  data: "lg:col-span-2",
-  cs: "lg:col-span-2",
-  business: "lg:col-span-2",
-  tools: "lg:col-span-6",
+/** Each group gets one of the three accent colours, so the groups read apart at a glance. */
+const tone: Record<string, { chip: string; dot: string }> = {
+  frontend: { chip: "chip-blue", dot: "bg-blue" },
+  backend: { chip: "chip-lavender", dot: "bg-lavender" },
+  data: { chip: "chip-green", dot: "bg-accent" },
+  cs: { chip: "chip-blue", dot: "bg-blue" },
+  business: { chip: "chip-lavender", dot: "bg-lavender" },
+  tools: { chip: "chip-green", dot: "bg-accent" },
 };
 
 export function Expertise() {
   return (
-    <section id="expertise" className="section bg-bg-2">
-      <div className="container-x relative">
+    <section id="expertise" className="section">
+      <div className="container-x">
         <SectionHeading
-          kicker="Technical expertise"
           align="split"
-          title={[{ text: "A full-stack toolkit," }, { text: "proven in production.", accent: true, break: true }]}
-          intro="Grouped by what it does for a project. Everything here has been used in client work, my own business or my diploma, and each group names where."
+          title="Skills and tools"
+          intro="Everything here has been used in client work, my own business or my diploma, and each group says where."
         />
 
-        <Stagger className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-6" stagger={0.07}>
+        <Stagger as="ul" className="mt-14 border-t border-line" stagger={0.06}>
           {expertise.map((g) => (
-            <StaggerItem key={g.id} className={`h-full min-w-0 ${span[g.id]} ${g.id === "tools" ? "md:col-span-2" : ""}`}>
-              <Spotlight className="card group h-full p-7 sm:p-8">
-                <div className={`flex h-full flex-col ${g.id === "tools" ? "lg:flex-row lg:items-start lg:gap-12" : ""}`}>
-                  <div className={g.id === "tools" ? "lg:w-[34%] lg:shrink-0" : ""}>
-                    <span className="grid size-12 place-items-center rounded-2xl border border-line bg-accent-soft text-accent-text shadow-[0_0_32px_-8px_var(--accent-glow)] transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:rotate-[-4deg]">
-                      <Icon name={g.icon} size={21} />
-                    </span>
-                    <h3 className="mt-6 text-xl font-semibold text-fg">{g.title}</h3>
-                    <p className="mt-2 leading-relaxed text-muted">{g.blurb}</p>
-                  </div>
-                  <div className="flex flex-1 flex-col">
-                    <ul className={`flex flex-wrap gap-2 ${g.id === "tools" ? "mt-6 lg:mt-1" : "mt-6"}`}>
-                      {g.skills.map((s) => (
-                        <li key={s} className="chip">
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-auto pt-6 text-sm text-muted">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">Used in </span>
-                      {g.usedIn.join(" · ")}
-                    </p>
-                  </div>
-                </div>
-              </Spotlight>
+            <StaggerItem as="li" key={g.id} className="grid gap-5 border-b border-line py-8 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <h3 className="display flex items-center gap-3 text-[1.65rem] leading-tight text-fg">
+                  <span className={`size-2.5 shrink-0 rounded-full ${tone[g.id]?.dot ?? "bg-accent"}`} aria-hidden="true" />
+                  {g.title}
+                </h3>
+                <p className="mt-2 leading-relaxed text-fg-2">{g.blurb}</p>
+              </div>
+              <div className="min-w-0 lg:col-span-8">
+                <Stagger as="ul" className="flex flex-wrap gap-2" stagger={0.03} delay={0.1}>
+                  {g.skills.map((s) => (
+                    <StaggerItem as="li" key={s} className={`chip ${tone[g.id]?.chip ?? ""}`}>
+                      {s}
+                    </StaggerItem>
+                  ))}
+                </Stagger>
+                <p className="mt-4 text-[15px] text-muted">
+                  <span className="font-semibold text-fg-2">Used in </span>
+                  {g.usedIn.join(", ")}
+                </p>
+              </div>
             </StaggerItem>
           ))}
         </Stagger>

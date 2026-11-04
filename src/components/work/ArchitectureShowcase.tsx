@@ -2,18 +2,16 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { Reveal } from "@/components/motion/Reveal";
-import { Spotlight } from "@/components/motion/Tilt";
+import { EASE, Reveal } from "@/components/motion/Reveal";
 import { Icon } from "@/components/ui/Icon";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { architecture } from "@/content/projects";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 const src = (id: string) => `/images/circuits/${id}.svg`;
 
 /**
- * Computer architecture coursework: a lab viewer that steps from simple gates up to the full CPU,
- * showing the real circuits exported from the lab files.
+ * Computer architecture coursework: the labs listed as a path from logic gates to a CPU, and a viewer
+ * that shows the real circuit from each lab file.
  */
 export function ArchitectureShowcase() {
   const id = useId();
@@ -29,8 +27,8 @@ export function ArchitectureShowcase() {
   };
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === "ArrowRight") go(index + 1, true);
-    else if (e.key === "ArrowLeft") go(index - 1, true);
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") go(index + 1, true);
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") go(index - 1, true);
     else if (e.key === "Home") go(0, true);
     else if (e.key === "End") go(labs.length - 1, true);
     else return;
@@ -38,45 +36,25 @@ export function ArchitectureShowcase() {
   };
 
   return (
-    <Reveal y={40}>
-      <Spotlight className="card overflow-hidden p-2">
-        <article className="grid gap-2 lg:grid-cols-12" aria-labelledby={`${id}-title`}>
-          {/* Details */}
-          <div className="flex flex-col px-4 pb-6 pt-6 sm:px-6 lg:col-span-5 lg:py-8 lg:pl-8 lg:pr-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{architecture.kind}</p>
-            <h3 id={`${id}-title`} className="mt-3 text-[clamp(1.6rem,2.6vw,2.1rem)] font-semibold leading-tight text-fg">
+    <Reveal y={32}>
+      <article className="card overflow-hidden" aria-labelledby={`${id}-title`}>
+        <div className="grid lg:grid-cols-12">
+          <div className="flex flex-col border-b border-line p-6 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r">
+            <p className="text-sm text-muted">{architecture.kind}</p>
+            <h3 id={`${id}-title`} className="display mt-1.5 text-[clamp(1.8rem,2.6vw,2.2rem)] leading-tight text-fg">
               {architecture.name}
             </h3>
-            <div className="mt-3">
+            <div className="mt-2">
               <StatusBadge status="coursework" label="Coursework" />
             </div>
-            <p className="mt-5 leading-relaxed text-fg-2">{architecture.summary}</p>
-            <ul className="mt-5 space-y-2.5">
-              {architecture.features.map((f) => (
-                <li key={f} className="flex gap-3 text-[15px] leading-snug text-fg-2">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-text">
-                    <Icon name="check" size={12} strokeWidth={2.6} />
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-6 flex flex-wrap gap-1.5 lg:mt-auto lg:pt-8" aria-label="Technology">
-              {architecture.stack.map((s) => (
-                <li key={s} className="chip h-6 text-[11px]">
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
+            <p className="mt-4 leading-relaxed text-fg-2">{architecture.summary}</p>
 
-          {/* Lab viewer: always dark, like a simulator window */}
-          <div className="flex min-w-0 flex-col overflow-hidden rounded-[16px] border border-white/[0.06] bg-[#060912] lg:col-span-7">
-            <div
-              role="tablist"
-              aria-label="Circuits from my lab files"
-              className="flex gap-1 overflow-x-auto border-b border-white/[0.06] p-2.5 [scrollbar-width:none]"
-            >
+            <p className="mt-7 text-sm font-semibold text-fg-2" id={`${id}-labs`}>
+              From logic gates to a CPU
+            </p>
+            <div role="tablist" aria-labelledby={`${id}-labs`} aria-orientation="vertical" className="relative mt-2">
+              {/* Rail joining the steps */}
+              <span aria-hidden="true" className="absolute bottom-4 left-[17px] top-4 w-px bg-line-strong" />
               {labs.map((l, i) => {
                 const selected = i === index;
                 return (
@@ -93,35 +71,43 @@ export function ArchitectureShowcase() {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => go(i)}
                     onKeyDown={onKey}
-                    className={`relative h-9 shrink-0 rounded-full px-4 text-[13px] transition-colors duration-300 ${
-                      selected ? "text-[#f3efe6]" : "text-[#8d96aa] hover:text-[#f3efe6]"
+                    className={`relative flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[15px] transition-colors ${
+                      selected ? "text-fg" : "text-fg-2 hover:bg-surface-2"
                     }`}
                   >
                     {selected && (
                       <motion.span
-                        layoutId={`${id}-pill`}
-                        className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.07]"
-                        transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                        layoutId={`${id}-step`}
+                        className="absolute inset-0 rounded-md bg-lavender-soft"
+                        transition={{ type: "spring", stiffness: 420, damping: 36 }}
                       />
                     )}
-                    <span className="relative">{l.name}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`relative size-2.5 shrink-0 rounded-full border-2 transition-colors duration-300 ${
+                        i <= index ? "border-lavender bg-lavender" : "border-line-strong bg-surface"
+                      }`}
+                    />
+                    <span className={`relative flex-1 ${selected ? "font-semibold" : ""}`}>{l.name}</span>
+                    <span className="relative text-sm text-muted">{l.lab}</span>
                   </button>
                 );
               })}
             </div>
 
+            <p className="mt-6 text-sm leading-relaxed text-muted lg:mt-auto lg:pt-8">
+              <span className="font-semibold text-fg-2">Built with </span>
+              {architecture.stack.join(", ")}
+            </p>
+          </div>
+
+          <div className="flex min-w-0 flex-col lg:col-span-8">
             <div
               role="tabpanel"
               id={`${id}-panel`}
               aria-labelledby={`${id}-tab-${lab.id}`}
-              className="relative min-h-[320px] flex-1 sm:min-h-[460px]"
+              className="relative min-h-[300px] flex-1 sm:min-h-[460px]"
             >
-              {/* Soft cobalt light behind the circuit */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0"
-                style={{ background: "radial-gradient(60% 55% at 50% 50%, rgb(59 107 255 / 0.10), transparent 70%)" }}
-              />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.img
                   key={lab.id}
@@ -129,45 +115,32 @@ export function ArchitectureShowcase() {
                   alt={`${lab.name} circuit from my lab files: ${lab.text}`}
                   loading="lazy"
                   decoding="async"
-                  initial={{ opacity: 0, scale: 0.97, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 1.02, filter: "blur(4px)" }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                  className="absolute inset-0 h-full w-full object-contain p-3 sm:p-5"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                  className="absolute inset-0 h-full w-full object-contain p-4 sm:p-7"
                 />
               </AnimatePresence>
             </div>
 
-            <div className="flex flex-col gap-4 border-t border-white/[0.06] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.p
-                  key={lab.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  className="text-sm leading-relaxed text-[#c8ccd6]"
-                  aria-live="polite"
-                >
-                  <span className="font-medium text-[#f3efe6]">{lab.name}.</span> {lab.text}
-                </motion.p>
-              </AnimatePresence>
+            <div className="flex flex-col gap-4 border-t border-line bg-surface-2/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <p className="text-[15px] leading-relaxed text-fg-2" aria-live="polite">
+                <span className="font-semibold text-fg">
+                  {lab.lab}: {lab.name}.
+                </span>{" "}
+                {lab.text}
+              </p>
               <div className="flex shrink-0 items-center gap-2">
-                <a
-                  href={src(lab.id)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mr-1 inline-flex items-center gap-1 text-xs text-[#8d96aa] transition-colors hover:text-[#f3efe6]"
-                >
+                <a href={src(lab.id)} target="_blank" rel="noopener noreferrer" className="link mr-2 text-sm">
                   Full size
-                  <Icon name="arrow-up-right" size={13} />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => go(index - 1)}
                   aria-label="Previous circuit"
-                  className="grid size-9 place-items-center rounded-full border border-white/10 text-[#c8ccd6] transition-colors hover:border-white/25 hover:text-white"
+                  className="grid size-9 place-items-center rounded-md border border-line-strong text-fg-2 transition-colors hover:border-fg hover:text-fg"
                 >
                   <Icon name="arrow-right" size={15} className="rotate-180" />
                 </button>
@@ -175,15 +148,15 @@ export function ArchitectureShowcase() {
                   type="button"
                   onClick={() => go(index + 1)}
                   aria-label="Next circuit"
-                  className="grid size-9 place-items-center rounded-full border border-white/10 text-[#c8ccd6] transition-colors hover:border-white/25 hover:text-white"
+                  className="grid size-9 place-items-center rounded-md border border-line-strong text-fg-2 transition-colors hover:border-fg hover:text-fg"
                 >
                   <Icon name="arrow-right" size={15} />
                 </button>
               </div>
             </div>
           </div>
-        </article>
-      </Spotlight>
+        </div>
+      </article>
     </Reveal>
   );
 }

@@ -1,23 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Newsreader, Source_Sans_3 } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Intro } from "@/components/layout/Intro";
 import { Providers } from "@/components/layout/Providers";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-const instrument = Instrument_Serif({
+const display = Newsreader({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  variable: "--font-display",
   display: "swap",
 });
+const body = Source_Sans_3({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -60,18 +55,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#070b15" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f4ec" },
-  ],
-  colorScheme: "dark light",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
-
-/**
- * Runs before first paint: applies the saved (or system) theme so there's no flash, and turns on
- * the intro curtain only for the first page view of a session, never with reduced motion.
- */
-const bootScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('intro-seen')){d.classList.add('intro');sessionStorage.setItem('intro-seen','1')}}catch(e){}})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -98,10 +84,11 @@ const jsonLd = {
       url: site.url,
       email: `mailto:${site.email}`,
       jobTitle: "Software Developer",
+      image: `${site.url}/images/me/profile.webp`,
       description: site.description,
       address: { "@type": "PostalAddress", addressLocality: "Grande Prairie", addressRegion: "AB", addressCountry: "CA" },
       affiliation: { "@type": "CollegeOrUniversity", name: "Northwestern Polytechnic" },
-      worksFor: [{ "@id": `${site.rockyTech.url}/#organization` }, { "@type": "Organization", name: "Elevate GP" }],
+      worksFor: { "@id": `${site.rockyTech.url}/#organization` },
       knowsAbout: ["Web development", "Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "Booking systems", "Cloudflare Workers"],
       sameAs: [site.github, ...(site.linkedin ? [site.linkedin] : [])],
     },
@@ -111,7 +98,6 @@ const jsonLd = {
       name: site.rockyTech.name,
       url: site.rockyTech.url,
       email: site.rockyTech.email,
-      foundingDate: String(site.rockyTech.founded),
       founder: { "@id": `${site.url}/#person` },
       areaServed: "Grande Prairie, Alberta",
     },
@@ -120,27 +106,23 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en-CA"
-      data-theme="dark"
-      suppressHydrationWarning
-      className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}
-    >
+    <html lang="en-CA" className={`${display.variable} ${body.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <noscript dangerouslySetInnerHTML={{ __html: "<style>[data-reveal]{opacity:1!important;transform:none!important}</style>" }} />
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: "<style>[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}[data-mark]{background-size:100% 100%!important}</style>",
+          }}
+        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
         <a
           href="#main"
-          className="fixed left-4 top-4 z-[90] -translate-y-24 rounded-full bg-accent px-5 py-3 text-sm font-medium text-white transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[90] -translate-y-24 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
-        <Intro />
         <Providers>
-          <ScrollProgress />
           <Header />
           <main id="main">{children}</main>
           <Footer />
