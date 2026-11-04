@@ -15,7 +15,7 @@ npm run dev      # http://localhost:3000
 npm run build    # writes the static site to out/
 ```
 
-To preview the production build: `npx serve out`.
+To preview the production build with the contact form working: `npm run preview` (http://localhost:8888).
 
 ## Where things live
 
@@ -50,11 +50,12 @@ Set these in Netlify under **Site configuration → Environment variables**, the
 | --- | --- |
 | `RESEND_API_KEY` | Required. An API key from resend.com. Without it the form shows an "Email it instead" link. |
 | `CONTACT_TO_EMAIL` | Where messages go. Defaults to the email in `src/content/site.ts`. |
-| `CONTACT_FROM_EMAIL` | Sender on a domain verified in Resend, e.g. `Mansajandeep Singh <hello@rockytech.ca>`. Without it, Resend's test sender is used, which only delivers to your Resend login email. |
+| `CONTACT_FROM_EMAIL` | Optional. Sender on a domain verified in Resend, e.g. `Mansajandeep Singh <hello@rockytech.ca>`. It can't be a Gmail or Outlook address. Without a valid one, Resend's test sender is used, which only delivers to your Resend login email, so set `CONTACT_TO_EMAIL` to that address. |
 | `CONTACT_CONFIRMATION` | `off` stops the short "I got your message" email to the sender (only sent when `CONTACT_FROM_EMAIL` is set). |
 
-The function only runs on Netlify (or with `netlify dev`), so `npm run dev` shows the "couldn't be sent"
-message with a pre-filled email link instead.
+To test the form on your computer, put the same variables in `.env.local` (never committed) and run
+`npm run preview`. It builds the site and serves it at http://localhost:8888 with the backend running, the way
+Netlify does. Plain `npm run dev` has no backend, so the form shows the "couldn't be sent" message there.
 
 ## Deploying
 

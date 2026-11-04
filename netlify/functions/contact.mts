@@ -9,8 +9,9 @@
  *   RESEND_API_KEY        Required. An API key from https://resend.com
  *   CONTACT_TO_EMAIL      Where messages go. Defaults to the email in src/content/site.ts.
  *   CONTACT_FROM_EMAIL    Sender on a domain verified in Resend, e.g. "Mansajandeep Singh <hello@rockytech.ca>".
- *                         Without it, Resend's test sender is used, which only delivers to the email
- *                         address of the Resend account.
+ *                         It can't be a Gmail/Outlook address. Without a valid one, Resend's test sender is
+ *                         used, which only delivers to the email address of the Resend account, so then set
+ *                         CONTACT_TO_EMAIL to that address.
  *   CONTACT_CONFIRMATION  Set to "off" to stop the short "I got your message" email to the sender.
  *                         It is only sent when CONTACT_FROM_EMAIL is set.
  */
@@ -57,6 +58,24 @@ function isRateLimited(key: string, now = Date.now()) {
 }
 
 const countLinks = (text: string) => (text.match(/https?:\/\/|www\./gi) ?? []).length;
+
+/** "Name <you@domain.com>" or "you@domain.com", with exactly one @. */
+const SENDER = /^(?:[^<>@]*<)?[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+>?$/;
+/** Resend can't send from free mail providers: the domain has to be one you own and verified. */
+const FREE_MAIL = /@(?:gmail|googlemail|outlook|hotmail|live|msn|yahoo|ymail|icloud|me|aol|proton|protonmail)\.[a-z.]+>?$/i;
+
+/** CONTACT_FROM_EMAIL if it can work, otherwise undefined (and a warning in the function log). */
+function configuredSender(): string | undefined {
+  const value = process.env.CONTACT_FROM_EMAIL?.trim();
+  if (!value) return undefined;
+  if (!SENDER.test(value) || FREE_MAIL.test(value)) {
+    console.warn(
+      `[contact] Ignoring CONTACT_FROM_EMAIL "${value}": it must be one address on a domain verified in Resend (not Gmail, Outlook and so on). Using Resend's test sender instead.`,
+    );
+    return undefined;
+  }
+  return value;
+}
 
 /** One line only: stops anything being smuggled into email headers. */
 const oneLine = (s: string) => s.replace(/[\r\n\t]+/g, " ").trim();
@@ -172,7 +191,7 @@ export default async function handler(req: Request, context?: { ip?: string }): 
   }
 
   const to = process.env.CONTACT_TO_EMAIL || site.email;
-  const fromEnv = process.env.CONTACT_FROM_EMAIL;
+  const fromEnv = configuredSender();
   const from = fromEnv || "Portfolio contact form <onboarding@resend.dev>";
   const receivedAt = new Date().toLocaleString("en-CA", { timeZone: "America/Edmonton", dateStyle: "medium", timeStyle: "short" });
 
