@@ -18,7 +18,7 @@ function SubHeading({ title, text }: { title: string; text: string }) {
 
 export function Work() {
   return (
-    <section id="work" className="section overflow-x-clip">
+    <section id="work" className="page-section section overflow-x-clip">
       <div className="container-x">
         <SectionHeading
           align="split"

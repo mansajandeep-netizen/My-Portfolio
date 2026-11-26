@@ -67,9 +67,10 @@ export const featured: Project[] = [
     role: "Full-stack developer: front end, API, database and deployment",
     features: [
       "Vehicle marketplace backed by a D1 (SQLite) database, browsable by make, type and budget",
-      "Staff admin page to add, edit and mark vehicles sold, with photo uploads to R2",
+      "Staff admin page to add, edit and mark vehicles sold, save listings as drafts, and upload photos to R2",
       "Password sign-in with HMAC-protected session tokens, constant-time checks and rate-limited attempts",
       "Service booking that asks pre-screening questions first, then passes the answers to the booking widget",
+      "Reviews page and local search setup: Google Business Profile, Search Console, Google Analytics and Google Ads conversion tracking",
       "Versioned SQL migrations and a dedicated page for every service",
     ],
     stack: ["React 19", "TypeScript", "Vite", "React Router", "Hono", "Cloudflare Workers", "D1", "R2"],

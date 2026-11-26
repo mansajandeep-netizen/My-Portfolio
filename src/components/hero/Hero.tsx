@@ -15,7 +15,7 @@ export function Hero() {
   ];
 
   return (
-    <section id="top" aria-label="Introduction" className="pb-16 pt-32 sm:pt-36 lg:pb-20 lg:pt-44">
+    <section id="top" aria-label="Introduction" className="page-section pb-16 pt-32 sm:pt-36 lg:pb-20 lg:pt-44">
       <div className="container-x">
         <div className="rise-in flex items-center gap-4 sm:gap-5" style={at(0.05)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

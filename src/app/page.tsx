@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero/Hero";
+import { SectionPager } from "@/components/layout/SectionPager";
 import { About } from "@/components/sections/About";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Contact } from "@/components/sections/Contact";
@@ -10,6 +11,7 @@ import { Work } from "@/components/sections/Work";
 export default function Home() {
   return (
     <>
+      <SectionPager />
       <Hero />
       <Work />
       <About />

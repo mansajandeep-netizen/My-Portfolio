@@ -58,7 +58,7 @@ export const capabilities: CapabilityGroup[] = [
     intro: "Owners update their own business without calling a developer.",
     items: [
       { label: "Booking management", status: "shipped", where: "Ace of War · True Value Mattress" },
-      { label: "Inventory management with photo uploads", status: "shipped", where: "ABC Auto" },
+      { label: "Inventory management with drafts and photo uploads", status: "shipped", where: "ABC Auto" },
       { label: "Customer records", status: "shipped", where: "Ace of War" },
       { label: "Contact message inbox", status: "shipped", where: "True Value Mattress" },
       { label: "Services, staff, hours and blocked time", status: "built", where: "Salon booking platform" },

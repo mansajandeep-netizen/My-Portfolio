@@ -17,7 +17,7 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="page-section section">
       <div className="container-x">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

@@ -77,8 +77,9 @@
   html {
     background: var(--bg);
     color: var(--fg);
-    scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    /* Tab clicks jump straight to a section, with no scrolling animation */
+    scroll-behavior: auto;
+    scroll-padding-top: 68px;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;

@@ -15,7 +15,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-deep text-white">
+    <footer className="page-section bg-deep text-white">
       <div className="container-x pb-10 pt-16">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">

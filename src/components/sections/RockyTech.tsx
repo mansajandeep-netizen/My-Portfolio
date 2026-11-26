@@ -14,7 +14,7 @@ export function RockyTech() {
   const clientList = `${clients.slice(0, -1).join(", ")} and ${clients[clients.length - 1]}`;
 
   return (
-    <section id="rocky-tech" className="section overflow-x-clip">
+    <section id="rocky-tech" className="page-section section overflow-x-clip">
       <div className="container-x">
         <div className="card px-5 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">

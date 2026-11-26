@@ -12,20 +12,14 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 export function Header() {
   const isHome = usePathname() === "/";
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // Solid background once scrolled; hide while scrolling down, show again on the way up.
+  // Solid background once scrolled. The header always stays in view, so the tabs are always there.
   const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 12);
-    setHidden(y > 560 && y > prev + 2);
-    if (y < prev - 2) setHidden(false);
-  });
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12));
 
   // Track which section is in the middle of the screen.
   useEffect(() => {
@@ -65,12 +59,10 @@ export function Header() {
 
   return (
     <>
-      <motion.header
+      <header
         className={`fixed inset-x-0 top-0 z-50 border-b text-fg transition-[background-color,border-color] duration-300 ${
           scrolled ? "border-line bg-bg/95 backdrop-blur-sm" : "border-transparent bg-transparent"
         }`}
-        animate={{ y: hidden && !open ? -90 : 0 }}
-        transition={{ duration: 0.4, ease: EASE }}
       >
         <div className="container-x flex h-[68px] items-center justify-between gap-6">
           <Link href="/#top" className="display text-[1.35rem] leading-none" aria-label={`${site.name}, back to top`}>
@@ -124,7 +116,7 @@ export function Header() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (

@@ -14,7 +14,7 @@ const tone: Record<string, { chip: string; dot: string }> = {
 
 export function Expertise() {
   return (
-    <section id="expertise" className="section">
+    <section id="expertise" className="page-section section">
       <div className="container-x">
         <SectionHeading
           align="split"

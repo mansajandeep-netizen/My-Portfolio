@@ -9,7 +9,7 @@ import { TimelineLine } from "./TimelineLine";
 
 export function Experience() {
   return (
-    <section id="experience" className="bg-blue-tint">
+    <section id="experience" className="page-section bg-blue-tint">
       <PhotoBackground
         photo={photos.bearCreek}
         position="50% 60%"

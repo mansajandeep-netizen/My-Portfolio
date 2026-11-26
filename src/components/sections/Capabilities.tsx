@@ -36,7 +36,7 @@ function StatusMark({ status }: { status: CapabilityStatus }) {
 export function Capabilities() {
   const legend: CapabilityStatus[] = ["shipped", "built", "offered"];
   return (
-    <section id="capabilities" className="section bg-lavender-tint overflow-x-clip">
+    <section id="capabilities" className="page-section section bg-lavender-tint overflow-x-clip">
       <div className="container-x">
         <SectionHeading
           align="split"
