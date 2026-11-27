@@ -35,41 +35,43 @@ export function About() {
         fadeTop="110px"
         fadeBottom="150px"
         backdrop="linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%)"
-        className="flex min-h-[clamp(440px,66vh,640px)] items-center"
+        className="flex min-h-[clamp(560px,80vh,760px)]"
+        placeSide="left"
+        placeClassName="hidden lg:block"
       >
-        <div className="container-x w-full pb-[180px] pt-[140px] text-white">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <h2 className="display text-[clamp(2.6rem,6vw,4.8rem)] leading-[1.02] [text-shadow:0_2px_20px_rgb(0_0_0_/_0.25)]">
-                  About me
-                </h2>
-              </Reveal>
-              <Reveal delay={0.08}>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
-                  I live and work in Grande Prairie, Alberta, and most of the businesses I build for are here too.
-                </p>
-              </Reveal>
-            </div>
-
-            {/* Portrait resting on the park photo */}
-            <Reveal className="lg:col-span-5" delay={0.15} y={36}>
-              <div className="mx-auto aspect-[4/5] w-[min(70vw,280px)] overflow-hidden rounded-2xl border-4 border-white/90 shadow-[0_30px_60px_-24px_rgb(0_0_0_/_0.6)] lg:ml-auto lg:mr-0 lg:w-[320px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/me/about.webp"
-                  srcSet="/images/me/about-sm.webp 360w, /images/me/about.webp 720w"
-                  sizes="(min-width: 1024px) 320px, 280px"
-                  alt={`${site.name} outdoors, with a field and spruce trees behind him`}
-                  width={720}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+        <div className="container-x relative flex w-full flex-col pt-[140px] text-white lg:flex-row lg:items-center lg:pb-[170px]">
+          <div className="relative z-10 lg:max-w-[52%]">
+            <Reveal>
+              <h2 className="display text-[clamp(2.6rem,6vw,4.8rem)] leading-[1.02] [text-shadow:0_2px_20px_rgb(0_0_0_/_0.25)]">
+                About me
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
+                I live and work in Grande Prairie, Alberta, and most of the businesses I build for are here too.
+              </p>
             </Reveal>
           </div>
+
+          {/* Cut out of his own photo and set into the park, fading into the page at the shoulders */}
+          <Reveal
+            className="pointer-events-none mx-auto mt-8 h-[min(420px,62vh)] lg:absolute lg:bottom-0 lg:right-[clamp(16px,4vw,32px)] lg:mt-0 lg:h-[min(620px,86%)]"
+            delay={0.12}
+            y={40}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/me/about-cutout.webp"
+              srcSet="/images/me/about-cutout-sm.webp 562w, /images/me/about-cutout.webp 1021w"
+              sizes="(min-width: 1024px) 530px, 360px"
+              alt={site.name}
+              width={1021}
+              height={1200}
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-auto"
+            />
+          </Reveal>
         </div>
       </PhotoBackground>
 

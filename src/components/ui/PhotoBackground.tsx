@@ -27,6 +27,7 @@ export function PhotoBackground({
   fadeBottom,
   backdrop = "var(--bg)",
   placeSide = "right",
+  placeClassName = "",
   grade = true,
 }: {
   photo: Photo;
@@ -44,6 +45,8 @@ export function PhotoBackground({
   backdrop?: string;
   /** Which corner the place name sits in. */
   placeSide?: "left" | "right";
+  /** Extra classes for the place name, e.g. to hide it on phones. */
+  placeClassName?: string;
   /** Apply the shared colour treatment (slightly muted). Off for photos whose colour is the point. */
   grade?: boolean;
 }) {
@@ -81,7 +84,7 @@ export function PhotoBackground({
       {children}
       {showPlace && (
         <p
-          className={`pointer-events-none absolute z-10 text-xs text-white/75 [text-shadow:0_1px_4px_rgb(0_0_0_/_0.5)] ${placeSide === "left" ? "left-4 sm:left-6" : "right-4 sm:right-6"}`}
+          className={`pointer-events-none absolute z-10 text-xs text-white/75 [text-shadow:0_1px_4px_rgb(0_0_0_/_0.5)] ${placeSide === "left" ? "left-4 sm:left-6" : "right-4 sm:right-6"} ${placeClassName}`}
           style={{ bottom: fadeBottom ? `calc(${fadeBottom} + 8px)` : "12px" }}
         >
           <span className="sr-only">Background photo: </span>
